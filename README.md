@@ -1,5 +1,9 @@
 # dfrobot-gas-case
 
+> **AI disclosure:** This project was produced by John Romkey's AI assistant
+> under his direction — designed, modeled, and documented by AI with human
+> review and edit.
+
 Parametric OpenSCAD cases for DFRobot Gravity electrochemical gas sensors
 (SEN0465..SEN0476 — they all share the 37 x 32 mm adapter board and the
 ø23.5 x 24.5 mm probe). Two designs live in this repo:

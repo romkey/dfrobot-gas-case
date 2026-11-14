@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 John Romkey <romkey@users.noreply.github.com>
+// SPDX-License-Identifier: MIT
+
 // ============================================================================
 //  dfrobot-gas-storage
 //
