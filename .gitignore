@@ -1,0 +1,8 @@
+stl/
+*.stl
+*.3mf
+*.gcode
+*.deps
+.DS_Store
+
+.DS_Store
