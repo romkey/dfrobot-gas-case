@@ -154,6 +154,44 @@ port_fit  = 2.0;   // slack on the width, so a connector passes
 stack_fit = 1.0;   // slack on top of the stack
 port_roof = 3.0;   // 45 deg shoulders; the rest of the top is a flat bridge
 
+/* ------------------------------------------------------------ retro trim */
+// Optional atomic age ornament in a second colour. `retro` is the master
+// switch; the others pick what it turns on. See src/retro.scad.
+retro         = false;
+retro_fins    = true;        // rocket fins up the corners of the shroud
+retro_stars   = true;        // starbursts on the walls of the shroud
+retro_stripes = true;        // pinstripes round the cover
+retro_legs    = true;        // tapered legs with a contrasting ferrule
+retro_emblem  = "starburst"; // on the lid: starburst | atom | rocket | none
+
+// Which colour to output: all | body | accent. The 3MF build exports the last
+// two separately and puts them back together as one two-material object.
+color_part   = "all";
+accent_color = "#e2583e";    // preview only
+
+inlay_t = 1.0;            // depth of everything set flush into a surface
+retro_min_feature = 0.8;  // points narrower than this are rounded off
+
+emblem_r      = 24;    // outside of the ring round the emblem
+emblem_ring_w = 1.6;
+emblem_border = 2.5;   // solid lid left outside the ring
+
+stripe_h = 1.0;
+stripe_z = [11.6, 13.6];  // bottom of each stripe, above the base plate
+
+star_r = 7;            // height of the stars follows from the pilasters
+
+fin_t     = 3.0;       // thickness
+fin_reach = 14;        // how far the tip stands out from the corner
+fin_tip_h = 4;         // height of the vertical edge at the tip
+fin_drop  = 3;         // how far below the plate ledge the fin fades out
+fin_root_d     = 1.8;  // depth of the dovetail into the wall
+fin_root_flare = 0.8;  // how much wider it gets per side
+
+leg_foot  = 10.5;      // foot of a tapered leg, across the flats; under 10 it
+                       // barely holds on to the bed
+ferrule_h = 3.6;
+
 /* ---------------------------------------------------- assembly / preview */
 explode_gap = 0;    // pull the parts apart in the assembly view
 
@@ -218,6 +256,11 @@ louver_used = (louver_n - 1) * louver_pitch + louver_h + wall_t;
 sflex_depth = -(floor_top + louver_edge + band_h + louver_split / 2);
 
 overall_h = cover_h - case_bottom;
+
+// Fins run from the bed up to just under the plate ledge; the stars sit midway
+// between the bottom of the shroud and the ends of the relief slots.
+fin_h  = -floor_bottom - base_t - fin_drop;
+star_z = (floor_bottom - sflex_depth) / 2;
 
 // What is left between two plugs once they are both in, for the cable to bend.
 cable_room = bay_gap_x - 2 * plug_reach;

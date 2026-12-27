@@ -41,7 +41,7 @@ module vents() {
     }
 }
 
-module cover() {
+module cover_plain() {
     union() {
         difference() {
             cover_shell();
@@ -51,10 +51,20 @@ module cover() {
                 flex_slots();
             }
 
-            vents();
+            difference() { vents(); emblem_keepout(); }
             cable_port();
         }
 
         hold_downs();
     }
+}
+
+// The cover in one colour, less whatever the accent colour fills in.
+module cover_main() {
+    if (retro_on_cover) difference() { cover_plain(); cover_accent(); }
+    else cover_plain();
+}
+
+module cover(alpha = 1) {
+    two_tone("#d8dde1", alpha) { cover_main(); cover_accent(); }
 }

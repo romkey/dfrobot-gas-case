@@ -9,17 +9,26 @@
 //  the case's weight goes through the shoulder rather than the lock.
 //
 //  Defined with its mating face at z = 0 and the body hanging below, so it
-//  drops straight into the assembly. Prints standing on the foot; the lug
-//  undersides are chamfered at 45 degrees so nothing needs support.
+//  drops straight into the assembly. Prints standing on the foot; the lugs
+//  oversail the post by so little that nothing needs support.
 // ============================================================================
 
 module leg_body() {
-    hull() {
-        translate([0, 0, -leg_h])
-            rbox(leg_size - 1.2, leg_size - 1.2, 0.6, max(0.5, leg_corner_r - 0.6));
-        translate([0, 0, -leg_h + 0.6])
-            rbox(leg_size, leg_size, leg_h - 0.6, leg_corner_r);
-    }
+    if (retro_on_leg)
+        // Tapered, but still square so there is something to grip and turn.
+        // The last couple of millimetres are straight, to keep a full shoulder.
+        hull() {
+            translate([0, 0, -leg_h])
+                rbox(leg_foot, leg_foot, 0.01, min(leg_corner_r, leg_foot / 3));
+            translate([0, 0, -2]) rbox(leg_size, leg_size, 2, leg_corner_r);
+        }
+    else
+        hull() {
+            translate([0, 0, -leg_h])
+                rbox(leg_size - 1.2, leg_size - 1.2, 0.6, max(0.5, leg_corner_r - 0.6));
+            translate([0, 0, -leg_h + 0.6])
+                rbox(leg_size, leg_size, leg_h - 0.6, leg_corner_r);
+        }
 }
 
 // A disc of radius r cut down to a band lock_lug_w wide: the two lobes are
@@ -31,7 +40,7 @@ module lug_plate(r, h) {
     }
 }
 
-module leg() {
+module leg_plain() {
     post_h = floor_t + lock_slack;
 
     union() {
@@ -55,4 +64,14 @@ module leg() {
                 }
         }
     }
+}
+
+// The leg in one colour, less whatever the accent colour fills in.
+module leg_main() {
+    if (retro_on_leg) difference() { leg_plain(); leg_accent(); }
+    else leg_plain();
+}
+
+module leg() {
+    two_tone("#8d99a3") { leg_main(); leg_accent(); }
 }

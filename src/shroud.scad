@@ -170,7 +170,7 @@ module leg_locks_add() {
 
 /* --------------------------------- part ---------------------------------- */
 
-module shroud() {
+module shroud_plain() {
     difference() {
         union() {
             shroud_body();
@@ -186,4 +186,14 @@ module shroud() {
         for (s = shroud_snap_specs())
             on_rect(bore_w, bore_d, s[0], s[1]) shroud_flex_slots();
     }
+}
+
+// The shroud in one colour, less whatever the accent colour fills in.
+module shroud_main() {
+    if (retro_on_shroud) difference() { shroud_plain(); shroud_accent(); }
+    else shroud_plain();
+}
+
+module shroud() {
+    two_tone("#9aa6ae") { shroud_main(); shroud_accent(); }
 }

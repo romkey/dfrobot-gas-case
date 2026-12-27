@@ -24,6 +24,7 @@ module bay_cut() {
         rbox(pcb_w - 2 * pcb_ledge, pcb_d - 2 * pcb_ledge, pcb_under_h + 0.01, 2);
 }
 
+// No ornament on the base plate, so it has no accent half.
 module base_plate() {
     difference() {
         union() {

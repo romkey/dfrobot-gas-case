@@ -13,12 +13,16 @@
 //
 //      openscad -o stl/base.stl -D 'part="base"' dfrobot_gas_case.scad
 //
+//  Add -D retro=true for the retro trim. It is a second colour, so to print
+//  it use the ready made 3MFs, or `make`, rather than an STL.
+//
 //  Dimensions live in src/params.scad.
 // ============================================================================
 
 include <src/params.scad>
 include <src/util.scad>
 include <src/features.scad>
+include <src/retro.scad>
 include <src/sensor_module.scad>
 include <src/base_plate.scad>
 include <src/shroud.scad>

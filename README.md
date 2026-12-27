@@ -9,7 +9,8 @@ Parametric OpenSCAD cases for DFRobot Gravity electrochemical gas sensors
 ø23.5 x 24.5 mm probe). Two designs live in this repo:
 
 1. **Active case** — a vented four-up enclosure for live use, with legs, a
-   louvered shroud and a cable port.
+   louvered shroud and a cable port. Comes plain, or with optional
+   [retro trim](#retro-trim) in a second colour.
 2. **Storage case** — a two-piece box that holds nine sensors board-down with
    their probes facing up. No cables, no ventilation, just protection.
 
@@ -38,6 +39,71 @@ the floor of the shroud and lift it clear of whatever it is standing on.
 At the default settings the case is 119.7 x 90.7 mm and stands 65.5 mm tall on
 10 mm legs. The probes drop 18.5 mm below the base plate and their faces end up
 12 mm above the shroud floor.
+
+## Retro trim
+
+![retro](img/retro.png)
+
+An optional set of atomic age ornaments, printed in a second colour: rocket fins
+up the corners of the shroud, starbursts on its walls, pinstripes round the
+cover, an emblem on the lid and tapered legs with a contrasting ferrule. It is
+all off by default. The trimmed parts fit together just like the plain ones, and
+the base plate is the same either way.
+
+### Ready to print files
+
+| Folder | For |
+|---|---|
+| `3mf/plain/` | The plain case, one colour. Opens in any slicer |
+| `3mf/retro/extruder/` | Retro, for slicers whose object list has an **Extruder** column |
+| `3mf/retro/filament/` | Retro, for slicers whose object list has a **Filament** column |
+
+The two retro folders hold the same parts. Slicers disagree about how a 3MF
+says which piece is which filament, and none of them reads the other kind
+properly. If a part comes in all one colour, or as two separate objects, you
+have the wrong folder.
+
+Set up two filaments before opening a file. Filament 1 is the body and filament
+2 the trim. The files carry no printer or print settings, so yours stay as they
+are. Each folder is a complete case, and `leg.3mf` already contains all four
+legs. Everything still prints without support.
+
+Filament changes add up in very different ways, going by a test slice at 0.2 mm:
+
+| Part | Filament changes | Why |
+|---|---|---|
+| `leg` | 2 | The ferrule is simply the bottom of the leg |
+| `cover` | about 20 | The emblem is in the first millimetre, then two stripes |
+| `shroud` | about 155 | Fins and stars share their layers with the body |
+
+If that is too much waste on the shroud, print `3mf/plain/shroud.3mf` with the
+retro cover and legs, or turn off `retro_fins` and keep the stars, which only
+span 9 mm of height. The shroud with fins needs about 138 x 109 mm of bed.
+
+### Changing it
+
+The switches are in `src/params.scad`:
+
+| Parameter | Default | |
+|---|---|---|
+| `retro` | `false` | Master switch |
+| `retro_fins` | `true` | Rocket fins, dovetailed into the corners of the shroud |
+| `retro_stars` | `true` | Starbursts on the shroud, clear of the louvers and snap tabs |
+| `retro_stripes` | `true` | Pinstripes round the cover |
+| `retro_legs` | `true` | Tapered legs with a ferrule |
+| `retro_emblem` | `"starburst"` | `"starburst"`, `"atom"`, `"rocket"` or `"none"` |
+
+With `retro = true` the OpenSCAD window shows both colours. To get printable
+files, let `make` do the two colour export; `RETRO` passes settings along:
+
+```bash
+make -B 3mf RETRO='-D retro_emblem=\"atom\" -D retro_fins=false'
+```
+
+![retro from above](img/retro_top.png)
+
+The lid vents stop short of the emblem, so the retro lid has less open area. The
+louvers and the floor, which are what the probes breathe through, are untouched.
 
 ## Ventilation
 
@@ -116,9 +182,13 @@ renders and refuses to build if it eats too far into the rim.
 ## Building
 
 ```bash
-make            # STLs for all six parts into stl/
+make -j4        # everything: STLs into stl/, plain and retro 3MFs into 3mf/
+make stl        # just the STLs, plain parts of both designs
+make 3mf        # just the 3MFs of the active case
 make png        # regenerate the preview renders
 ```
+
+This needs OpenSCAD, and Python 3 for the 3MFs. No Python packages are required.
 
 Or from the OpenSCAD GUI:
 
@@ -245,6 +315,8 @@ the design tolerant of not knowing exactly where the holes are.
 | `src/shroud.scad` | Shroud, louvers, honeycomb, leg locks |
 | `src/cover.scad` | Cover |
 | `src/leg.scad` | Leg |
+| `src/retro.scad` | Optional second colour trim |
+| `tools/pack3mf.py` | Packs one STL per colour into a 3MF |
 | `src/storage_tray.scad` | Storage tray |
 | `src/storage_lid.scad` | Storage lid |
 | `src/storage_assembly.scad` | Storage assembly and layout views |

@@ -10,13 +10,14 @@ module legs_in_place(drop = 0) {
 }
 
 module assembly(explode = 0) {
-    color("#9aa6ae") shroud();
+    shroud();
 
-    color("#8d99a3") legs_in_place(explode);
+    legs_in_place(explode);
 
     color("#b8c4cc") translate([0, 0, explode]) base_plate();
 
     translate([0, 0, explode]) at_bays() sensor_module();
 
-    color("#d8dde1", 0.55) translate([0, 0, explode * 2.2]) cover();
+    // See-through, so the boards show, unless there is trim on it to look at.
+    translate([0, 0, explode * 2.2]) cover(alpha = retro_on_cover ? 1 : 0.55);
 }
